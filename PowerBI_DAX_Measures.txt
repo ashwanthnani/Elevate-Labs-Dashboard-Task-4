@@ -1,0 +1,16 @@
+-- Import sales_financial_data.csv into Power BI as SalesData
+Total Sales = SUM(SalesData[sales])
+Total Profit = SUM(SalesData[profit])
+Total Orders = DISTINCTCOUNT(SalesData[order_id])
+Profit Margin = DIVIDE([Total Profit], [Total Sales], 0)
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+Sales Previous Year = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(SalesData[order_date]))
+Sales Growth % = DIVIDE([Total Sales] - [Sales Previous Year], [Sales Previous Year], 0)
+
+-- Recommended visuals:
+-- Cards: Total Sales, Total Profit, Total Orders, Profit Margin
+-- Line chart: order_date (Month) vs Total Sales
+-- Bar chart: region vs Total Sales
+-- Bar chart: category vs Total Profit
+-- Donut/bar: segment vs Total Sales
+-- Slicers: Year, Region, Category, Segment
